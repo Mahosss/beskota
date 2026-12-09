@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biscota | بسكوتة</title>
+<title>Biskota</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -35,7 +35,6 @@
         color: var(--dark);
     }
 
-    /* تأثير القلوب الطائرة في الخلفية */
     .hearts-bg {
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
@@ -57,7 +56,6 @@
         100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
     }
 
-    /* البطاقة الزجاجية الرئيسية */
     .profile-card {
         background: var(--glass);
         backdrop-filter: blur(15px);
@@ -79,7 +77,6 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* الصورة الشخصية */
     .avatar-container {
         position: relative;
         width: 140px;
@@ -100,7 +97,6 @@
     .avatar-container:hover .avatar {
         transform: scale(1.05) rotate(2deg);
     }
-    /* الإطار الدائري المتحرك */
     .avatar-ring {
         position: absolute;
         inset: -8px;
@@ -113,7 +109,6 @@
         100% { transform: rotate(360deg); }
     }
 
-    /* الاسم */
     .name {
         font-family: 'Great Vibes', cursive;
         font-size: 52px;
@@ -131,7 +126,6 @@
         font-weight: 600;
     }
 
-    /* معلومات إضافية (وسوم) */
     .tags {
         display: flex;
         justify-content: center;
@@ -156,7 +150,6 @@
         transform: translateY(-3px);
     }
 
-    /* أزرار التواصل */
     .social-links {
         display: flex;
         justify-content: center;
@@ -185,7 +178,6 @@
         box-shadow: 0 8px 20px rgba(255, 141, 161, 0.4);
     }
 
-    /* فاصل أنيق */
     .divider {
         display: flex;
         align-items: center;
@@ -205,7 +197,6 @@
         font-size: 18px;
     }
 
-    /* الاقتباس الرومانسي */
     .quote {
         font-size: 15px;
         line-height: 1.7;
@@ -225,7 +216,6 @@
         opacity: 0.5;
     }
 
-    /* زر تفاعلي */
     .action-btn {
         margin-top: 25px;
         background: linear-gradient(135deg, var(--primary), #ff6b8b);
@@ -249,7 +239,6 @@
         transform: translateY(0);
     }
 
-    /* توست التنبيه */
     .toast {
         position: fixed;
         bottom: -50px;
@@ -272,16 +261,13 @@
 </head>
 <body>
 
-    <!-- خلفية القلوب الطائرة -->
     <div class="hearts-bg" id="heartsBg"></div>
 
-    <!-- البطاقة الرئيسية -->
     <div class="profile-card">
         
         <div class="avatar-container">
             <div class="avatar-ring"></div>
-            <!-- ضع رابط صورتك هنا -->
-            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="بسكوتة" class="avatar">
+            <img src="https://xatimg.com/image/dJppecfyX2y6.png" alt="بسكوتة" class="avatar">
         </div>
 
         <h1 class="name">Biscota</h1>
@@ -314,7 +300,6 @@
     <div class="toast" id="toast">وصلت رسالتك .. شكراً لقلبك الطيب 💖</div>
 
     <script>
-        // تأثير القلوب الطائرة
         const heartsBg = document.getElementById('heartsBg');
         const heartIcons = ['🤍', '💗', '💖', '💘', '🌸', '🎀'];
         
@@ -323,37 +308,29 @@
             heart.className = 'heart';
             heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
             
-            // حجم عشوائي
             const size = Math.random() * 20 + 15;
             heart.style.fontSize = size + 'px';
             
-            // موضع أفقي عشوائي
             heart.style.left = Math.random() * 100 + '%';
             
-            // مدة عشوائية للحركة
             const duration = Math.random() * 5 + 6;
             heart.style.animationDuration = duration + 's';
             
-            // تأخير بسيط
             heart.style.animationDelay = Math.random() * 2 + 's';
 
             heartsBg.appendChild(heart);
 
-            // إزالة العنصر بعد انتهاء الحركة
             setTimeout(() => {
                 heart.remove();
             }, duration * 1000);
         }
 
-        // إنشاء قلوب بشكل مستمر
         setInterval(createHeart, 400);
 
-        // زر إرسال الحب
         function showLove() {
             const toast = document.getElementById('toast');
             toast.classList.add('show');
             
-            // إنشاء انفجار من القلوب عند الضغط
             for(let i=0; i<10; i++) {
                 setTimeout(createHeart, i * 100);
             }

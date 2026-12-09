@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baskota</title>
+<title>Baskota | بسكوتة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<!-- إضافة خط عربي جديد وخط رومانسي -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<!-- مكتبة أيقونات FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
     :root {
         --primary: #ff8da1;
+        --primary-dark: #ff6b8b;
         --secondary: #ffc3d0;
         --dark: #4a2c35;
-        --glass: rgba(255, 255, 255, 0.65);
+        --glass: rgba(255, 255, 255, 0.7);
         --glass-border: rgba(255, 255, 255, 0.9);
-        --shadow: 0 10px 30px rgba(255, 141, 161, 0.2);
+        --shadow: 0 15px 35px rgba(255, 141, 161, 0.25);
     }
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-        font-family: 'Cairo', sans-serif;
-        background: linear-gradient(135deg, #fff0f3 0%, #ffd6df 100%);
+        font-family: 'Tajawal', 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #fff0f3 0%, #ffd6df 50%, #ffb6c1 100%);
         min-height: 100vh;
         display: flex;
         justify-content: center;
@@ -35,6 +35,7 @@
         color: var(--dark);
     }
 
+    /* تأثير القلوب في الخلفية */
     .hearts-bg {
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
@@ -46,7 +47,7 @@
         position: absolute;
         bottom: -50px;
         color: var(--primary);
-        opacity: 0.4;
+        opacity: 0.3;
         animation: floatUp linear infinite;
     }
     @keyframes floatUp {
@@ -56,76 +57,114 @@
         100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
     }
 
+    /* البطاقة الرئيسية */
     .profile-card {
         background: var(--glass);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border: 1.5px solid var(--glass-border);
-        border-radius: 35px;
-        padding: 40px 30px;
-        width: 90%;
-        max-width: 400px;
+        border-radius: 40px;
+        padding: 45px 35px;
+        width: 92%;
+        max-width: 420px;
         text-align: center;
         box-shadow: var(--shadow);
         position: relative;
         z-index: 1;
-        animation: cardEntry 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation: cardEntry 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transition: transform 0.4s ease;
+    }
+    .profile-card:hover {
+        transform: translateY(-5px);
     }
 
     @keyframes cardEntry {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
+        from { opacity: 0; transform: translateY(40px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* الصورة الشخصية */
     .avatar-container {
         position: relative;
-        width: 140px;
-        height: 140px;
-        margin: 0 auto 20px;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 25px;
     }
     .avatar {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         object-fit: cover;
-        border: 4px solid #fff;
-        box-shadow: 0 0 20px rgba(255, 141, 161, 0.4);
+        border: 5px solid #fff;
+        box-shadow: 0 0 25px rgba(255, 141, 161, 0.5);
         position: relative;
         z-index: 2;
-        transition: transform 0.4s ease;
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .avatar-container:hover .avatar {
-        transform: scale(1.05) rotate(2deg);
+        transform: scale(1.1) rotate(5deg);
     }
     .avatar-ring {
         position: absolute;
-        inset: -8px;
+        inset: -10px;
         border-radius: 50%;
         border: 2px dashed var(--primary);
-        animation: spin 15s linear infinite;
+        animation: spin 20s linear infinite;
         z-index: 1;
     }
-    @keyframes spin {
-        100% { transform: rotate(360deg); }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* شارة التحقق (Verified) */
+    .verified-badge {
+        position: absolute;
+        bottom: 5px;
+        right: 15px;
+        background: #1da1f2;
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        border: 2px solid #fff;
+        z-index: 3;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     }
 
+    /* الاسم */
     .name {
         font-family: 'Great Vibes', cursive;
-        font-size: 52px;
+        font-size: 58px;
         color: var(--primary);
         margin-bottom: 5px;
-        text-shadow: 0 2px 10px rgba(255, 141, 161, 0.3);
+        text-shadow: 0 2px 15px rgba(255, 141, 161, 0.4);
         line-height: 1.1;
+        letter-spacing: 1px;
     }
 
     .subtitle {
+        font-family: 'Cairo', sans-serif;
         font-size: 14px;
         color: #8c616c;
         letter-spacing: 1px;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
         font-weight: 600;
     }
 
+    /* اقتباس متغير */
+    .dynamic-quote {
+        font-size: 14px;
+        color: #6b4a53;
+        font-style: italic;
+        min-height: 40px;
+        margin-bottom: 20px;
+        transition: opacity 0.5s ease;
+        line-height: 1.6;
+        padding: 0 10px;
+    }
+
+    /* الوسوم */
     .tags {
         display: flex;
         justify-content: center;
@@ -137,23 +176,27 @@
         background: #fff;
         border: 1px solid var(--secondary);
         color: var(--primary);
-        padding: 6px 14px;
-        border-radius: 20px;
+        padding: 8px 16px;
+        border-radius: 25px;
         font-size: 13px;
-        font-weight: 600;
-        box-shadow: 0 3px 10px rgba(255, 141, 161, 0.1);
+        font-weight: 700;
+        font-family: 'Cairo', sans-serif;
+        box-shadow: 0 4px 15px rgba(255, 141, 161, 0.15);
         transition: all 0.3s ease;
+        cursor: default;
     }
     .tag:hover {
         background: var(--primary);
         color: #fff;
-        transform: translateY(-3px);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(255, 141, 161, 0.4);
     }
 
+    /* أزرار التواصل الاجتماعي */
     .social-links {
         display: flex;
         justify-content: center;
-        gap: 15px;
+        gap: 12px;
         margin-bottom: 25px;
     }
     .social-btn {
@@ -167,91 +210,80 @@
         color: var(--primary);
         text-decoration: none;
         font-size: 20px;
-        box-shadow: 0 5px 15px rgba(255, 141, 161, 0.15);
-        transition: all 0.3s ease;
+        box-shadow: 0 6px 18px rgba(255, 141, 161, 0.2);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         border: 1px solid transparent;
     }
     .social-btn:hover {
         background: var(--primary);
         color: #fff;
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px rgba(255, 141, 161, 0.4);
+        transform: translateY(-6px) scale(1.1);
+        box-shadow: 0 10px 25px rgba(255, 107, 139, 0.5);
     }
 
-    .divider {
+    /* الأزرار الرئيسية */
+    .action-buttons {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        color: var(--secondary);
-        margin: 20px 0;
+        flex-direction: column;
+        gap: 12px;
     }
-    .divider::before, .divider::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--secondary), transparent);
-    }
-    .divider i {
-        font-style: normal;
-        font-size: 18px;
-    }
-
-    .quote {
-        font-size: 15px;
-        line-height: 1.7;
-        color: #6b4a53;
-        font-style: italic;
-        position: relative;
-        padding: 0 10px;
-    }
-    .quote::before {
-        content: "“";
-        font-family: 'Great Vibes', cursive;
-        font-size: 40px;
-        color: var(--secondary);
-        position: absolute;
-        top: -15px;
-        right: -5px;
-        opacity: 0.5;
-    }
-
     .action-btn {
-        margin-top: 25px;
-        background: linear-gradient(135deg, var(--primary), #ff6b8b);
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
         color: #fff;
         border: none;
-        padding: 12px 30px;
+        padding: 15px 30px;
         border-radius: 30px;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 700;
-        cursor: pointer;
         font-family: 'Cairo', sans-serif;
-        box-shadow: 0 10px 20px rgba(255, 107, 139, 0.3);
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(255, 107, 139, 0.35);
         transition: all 0.3s ease;
         width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
     }
     .action-btn:hover {
         transform: translateY(-3px);
-        box-shadow: 0 15px 25px rgba(255, 107, 139, 0.5);
+        box-shadow: 0 15px 35px rgba(255, 107, 139, 0.5);
     }
     .action-btn:active {
         transform: translateY(0);
     }
 
+    .action-btn.secondary {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        box-shadow: none;
+    }
+    .action-btn.secondary:hover {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(255, 107, 139, 0.3);
+    }
+
+    /* توست التنبيه */
     .toast {
         position: fixed;
-        bottom: -50px;
+        bottom: -80px;
         left: 50%;
         transform: translateX(-50%);
         background: var(--dark);
         color: #fff;
-        padding: 10px 20px;
-        border-radius: 20px;
+        padding: 12px 25px;
+        border-radius: 25px;
         font-size: 14px;
-        transition: bottom 0.4s ease;
+        font-weight: 600;
+        transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
         z-index: 10;
         opacity: 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
     .toast.show {
         bottom: 30px;
@@ -267,11 +299,17 @@
         
         <div class="avatar-container">
             <div class="avatar-ring"></div>
+            <!-- قمت بوضع رابط الصورة الخاصة بك هنا -->
             <img src="https://xatimg.com/image/dJppecfyX2y6.png" alt="بسكوتة" class="avatar">
+            <div class="verified-badge"><i class="fas fa-check"></i></div>
         </div>
 
         <h1 class="name">Baskota</h1>
         <div class="subtitle">بسكوتة 🍪 | حلوة وقلبي أبيض</div>
+
+        <div class="dynamic-quote" id="quoteText">
+            "الحياة قصيرة جداً، فأقضيها مع من يجعلون قلبك يبتسم."
+        </div>
 
         <div class="tags">
             <span class="tag">🌸 رومانسية</span>
@@ -280,26 +318,26 @@
         </div>
 
         <div class="social-links">
-            <a href="#" class="social-btn" title="انستجرام">📷</a>
-            <a href="#" class="social-btn" title="تيك توك">🎵</a>
-            <a href="#" class="social-btn" title="واتساب">💬</a>
-            <a href="#" class="social-btn" title="تويتر">🐦</a>
+            <a href="#" class="social-btn" title="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn" title="تيك توك"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-btn" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-btn" title="تويتر"><i class="fab fa-twitter"></i></a>
         </div>
 
-        <div class="divider">
-            <i>♡</i>
+        <div class="action-buttons">
+            <button class="action-btn" onclick="showLove()">
+                <i class="fas fa-envelope-open-text"></i> أرسلي حب 💌
+            </button>
+            <button class="action-btn secondary" onclick="changeQuote()">
+                <i class="fas fa-sync-alt"></i> اقتباس جديد
+            </button>
         </div>
-
-        <p class="quote">
-            "الحياة قصيرة جداً، فأقضيها مع من يجعلون قلبك يبتسم، وابتسمي دائماً فأنتِ الأجمل."
-        </p>
-
-        <button class="action-btn" onclick="showLove()">أرسلي حب 💌</button>
     </div>
 
-    <div class="toast" id="toast">وصلت رسالتك .. شكراً لقلبك الطيب 💖</div>
+    <div class="toast" id="toast"><i class="fas fa-heart" style="color:var(--primary)"></i> وصلت رسالتك .. شكراً لقلبك الطيب</div>
 
     <script>
+        // ====== تأثير القلوب الطائرة ======
         const heartsBg = document.getElementById('heartsBg');
         const heartIcons = ['🤍', '💗', '💖', '💘', '🌸', '🎀'];
         
@@ -310,12 +348,10 @@
             
             const size = Math.random() * 20 + 15;
             heart.style.fontSize = size + 'px';
-            
             heart.style.left = Math.random() * 100 + '%';
             
             const duration = Math.random() * 5 + 6;
             heart.style.animationDuration = duration + 's';
-            
             heart.style.animationDelay = Math.random() * 2 + 's';
 
             heartsBg.appendChild(heart);
@@ -325,20 +361,48 @@
             }, duration * 1000);
         }
 
-        setInterval(createHeart, 400);
+        setInterval(createHeart, 500);
 
+        // ====== زر إرسال الحب ======
         function showLove() {
             const toast = document.getElementById('toast');
             toast.classList.add('show');
             
-            for(let i=0; i<10; i++) {
-                setTimeout(createHeart, i * 100);
+            // انفجار قلوب إضافي
+            for(let i=0; i<12; i++) {
+                setTimeout(createHeart, i * 80);
             }
 
             setTimeout(() => {
                 toast.classList.remove('show');
-            }, 3000);
+            }, 3500);
         }
+
+        // ====== تغيير الاقتباسات ======
+        const quotes = [
+            '"الحياة قصيرة جداً، فأقضيها مع من يجعلون قلبك يبتسم."',
+            '"كوني أنتِ، فالعالم لا يحتاج نسخة أخرى."',
+            '"القلب الطيب هو أجمل ما يمكن أن ترتديه."',
+            '"لا شيء أجمل من ابتسامة صادقة تخرج من القلب."',
+            '"ابتسمي، فأنتِ الأجمل في عيون من يحبك."',
+            '"كل يوم هو فرصة جديدة لتكوني سعيدة."'
+        ];
+        let quoteIndex = 0;
+        
+        function changeQuote() {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            const quoteEl = document.getElementById('quoteText');
+            
+            // تأثير التلاشي
+            quoteEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteEl.innerText = quotes[quoteIndex];
+                quoteEl.style.opacity = '1';
+            }, 300);
+        }
+
+        // تغيير الاقتباس تلقائياً كل 10 ثواني
+        setInterval(changeQuote, 10000);
     </script>
 </body>
 </html>

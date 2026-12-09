@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baskota | The Art of Love</title>
+<title>Baskota</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
     body, html {
         margin: 0;
@@ -15,7 +15,6 @@
         height: 100%;
         background-color: #050505;
         overflow: hidden;
-        font-family: 'Tajawal', sans-serif;
     }
 
     canvas {
@@ -36,7 +35,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        pointer-events: none; 
+        pointer-events: none;
     }
 
     .floating-image {
@@ -50,6 +49,7 @@
         animation: float 6s ease-in-out infinite;
         pointer-events: auto;
         transition: filter 0.5s ease, transform 0.5s ease;
+        margin-bottom: 20px;
     }
     
     .floating-image:hover {
@@ -67,48 +67,91 @@
         -webkit-text-fill-color: transparent;
         background-size: 300% 300%;
         animation: shine 5s linear infinite;
-        margin-top: 20px;
         letter-spacing: 2px;
         pointer-events: auto;
         cursor: pointer;
     }
 
-    .arabic-name {
-        font-size: 1.5rem;
-        color: #d4af37;
-        letter-spacing: 8px;
-        margin-top: -10px;
-        opacity: 0.7;
-    }
-
-    .tagline {
-        color: #aaa;
-        font-size: 1rem;
-        margin-top: 30px;
-        text-align: center;
-        max-width: 500px;
-        line-height: 1.8;
-        font-weight: 300;
-    }
-
-    .socials {
-        margin-top: 40px;
+    .music-player {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        background: rgba(20, 20, 20, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 50px;
+        padding: 10px 20px;
         display: flex;
-        gap: 30px;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         pointer-events: auto;
+        width: 90%;
+        max-width: 350px;
     }
 
-    .socials a {
+    .music-btn {
+        background: none;
+        border: none;
         color: #d4af37;
         font-size: 1.5rem;
-        text-decoration: none;
-        transition: color 0.3s ease, transform 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+        padding: 0;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    .song-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
-    .socials a:hover {
+    .song-title {
         color: #fff;
-        transform: translateY(-5px);
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 5px;
     }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: #d4af37;
+        width: 0%;
+        border-radius: 3px;
+        position: relative;
+    }
+
+    .progress-bar::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #d4af37;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    .progress-bar-container:hover .progress-bar::after { opacity: 1; }
 
     @keyframes float {
         0% { transform: translateY(0px) rotate(0deg); }
@@ -129,37 +172,31 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: #d4af37;
-        font-size: 1.5rem;
-        letter-spacing: 5px;
         transition: opacity 1s ease;
     }
     .loader.hide { opacity: 0; pointer-events: none; }
-
 </style>
 </head>
 <body>
 
-    <div class="loader" id="loader">جاري نسج الحكاية...</div>
-
+    <div class="loader" id="loader"></div>
     <canvas id="canvas"></canvas>
 
     <div class="content">
-        <img src="https://xatimg.com/image/dJppecfyX2y6.png" alt="بسكوتة" class="floating-image" id="image">
-        
+        <img src="https://xatimg.com/image/dJppecfyX2y6.png" alt="" class="floating-image" id="image">
         <div class="title" id="magicText">Baskota</div>
-        <div class="arabic-name">بـسـكـوتـة</div>
-        
-        <p class="tagline">
-            نحن لا نصنع الذكريات، نحن نصنع السحر. <br> أهلاً بكِ في عالمي المليء بالحكايات.
-        </p>
+    </div>
 
-        <div class="socials">
-            <a href="#">Instagram</a>
-            <a href="#">TikTok</a>
-            <a href="#">WhatsApp</a>
+    <div class="music-player">
+        <button class="music-btn" id="playBtn">▶</button>
+        <div class="song-info">
+            <div class="progress-bar-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
         </div>
     </div>
+    
+    <audio id="audioPlayer" loop></audio>
 
 <script>
    
@@ -175,7 +212,6 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // كلاس الجسيم
     class Particle {
         constructor() {
             this.x = Math.random() * width;
@@ -183,12 +219,11 @@
             this.size = Math.random() * 2 + 0.5;
             this.speedX = Math.random() * 0.5 - 0.25;
             this.speedY = Math.random() * 0.5 - 0.25;
-            this.color = `rgba(212, 175, 55, ${Math.random() * 0.5 + 0.1})`; 
+            this.color = `rgba(212, 175, 55, ${Math.random() * 0.5 + 0.1})`;
         }
         update() {
             this.x += this.speedX;
             this.y += this.speedY;
-
             if (this.x > width || this.x < 0) this.speedX *= -1;
             if (this.y > height || this.y < 0) this.speedY *= -1;
         }
@@ -209,7 +244,6 @@
             for (let b = a; b < particles.length; b++) {
                 let distance = ((particles[a].x - particles[b].x) * (particles[a].x - particles[b].x)) 
                              + ((particles[a].y - particles[b].y) * (particles[a].y - particles[b].y));
-                
                 if (distance < (width / 10) * (height / 10)) {
                     let opacityValue = 1 - (distance / 20000);
                     ctx.strokeStyle = 'rgba(212, 175, 55, ' + opacityValue + ')';
@@ -231,23 +265,19 @@
 
     function animate() {
         ctx.clearRect(0, 0, width, height);
-        
         for (let i = 0; i < particles.length; i++) {
             particles[i].update();
             particles[i].draw();
-
             if (mouse.x != null) {
                 let dx = mouse.x - particles[i].x;
                 let dy = mouse.y - particles[i].y;
                 let distance = Math.sqrt(dx * dx + dy * dy);
-                
                 if (distance < mouse.radius) {
                     let forceDirectionX = dx / distance;
                     let forceDirectionY = dy / distance;
                     let force = (mouse.radius - distance) / mouse.radius;
                     let directionX = forceDirectionX * force * 5;
                     let directionY = forceDirectionY * force * 5;
-                    
                     particles[i].x -= directionX;
                     particles[i].y -= directionY;
                 }
@@ -258,50 +288,10 @@
     }
 
     
-    const title = document.getElementById('magicText');
-    
-    title.addEventListener('mouseenter', () => {
-        title.style.transform = 'scale(1.05)';
-        setTimeout(() => title.style.transform = 'scale(1)', 200);
-        
-        for(let i=0; i<20; i++){
-             createExplosionParticle();
-        }
-    });
-
-    function createExplosionParticle() {
-        const rect = title.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        
-        particles.push({
-            x: x,
-            y: y,
-            size: Math.random() * 3 + 1,
-            speedX: Math.random() * 10 - 5,
-            speedY: Math.random() * 10 - 5,
-            color: '#fff',
-            update: function() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                this.speedY += 0.1; 
-                if(this.size > 0.1) this.size -= 0.05;
-            },
-            draw: function() {
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        });
-    }
-
-    
     const img = document.getElementById('image');
     document.addEventListener('mousemove', (e) => {
         let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
         let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-        
         img.style.transform = `translateY(-20px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
     });
     
@@ -309,11 +299,40 @@
         img.style.transform = `translateY(0) rotateY(0deg) rotateX(0deg)`;
     });
 
- 
+    
+    const audio = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressContainer = document.getElementById('progressContainer');
+
+    audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; 
+
+    playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            playBtn.innerHTML = "⏸";
+        } else {
+            audio.pause();
+            playBtn.innerHTML = "▶";
+        }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = percent + '%';
+    });
+
+    progressContainer.addEventListener('click', (e) => {
+        const width = progressContainer.clientWidth;
+        const clickX = e.offsetX;
+        audio.currentTime = (clickX / width) * audio.duration;
+    });
+
+    
     window.addEventListener('load', () => {
         setTimeout(() => {
             document.getElementById('loader').classList.add('hide');
-            animate(); 
+            animate();
         }, 800);
     });
 
